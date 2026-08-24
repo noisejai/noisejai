@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoiseJai — Independent Music Media</title>
+
+    <meta
+        name="description"
+        content="NoiseJai สื่อดนตรีอิสระ บทความ ศิลปิน เสียงทดลอง และวัฒนธรรมร่วมสมัย"
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Unbounded:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* ==============================
+           BASIC SETTINGS
+        ============================== */
+
+  :root {
+      --black: #ffffff;
+      --dark: #fafafa;
+      --gray: #737373;
+      --light-gray: #333333;
+      --white: #111111;
+      --line: rgba(0, 0, 0, 0.18);
+      --accent: #111111;
+        }
+
+      * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            background:
+                  linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+                  var(--black);
+            background-size: 45px 45px;
+            font-family: "IBM Plex Sans Thai", sans-serif;
+            line-height: 1.7;
+        }
+
+        body::before {
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            content: "";
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .english {
+            font-family: "Unbounded", sans-serif;
+            text-transform: uppercase;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            position: sticky;
+            z-index: 1000;
+            top: 0;
+           background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: "Unbounded", sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .logo-mark {
+            width: 29px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            border: 1px solid var(--white);
+            border-radius: 50% 50% 4px 4px;
+            transform: rotate(45deg);
+        }
+
+        .logo-mark span {
+            transform: rotate(-45deg);
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: var(--light-gray);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover {
+            color: var(--accent);
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            position: relative;
+            min-height: 690px;
+            overflow: hidden;
+            display: grid;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            max-width: 1000px;
+            margin: 20px 0 28px;
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(3.2rem, 10vw, 8.6rem);
+            font-weight: 500;
+            line-height: 0.88;
+            letter-spacing: -0.09em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--white);
+        }
+
+        .hero-description {
+            max-width: 570px;
+            color: var(--light-gray);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .hero-bottom {
+            margin-top: 55px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hero-button {
+            padding: 13px 20px;
+            color: var(--black);
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            transition: 0.25s;
+        }
+
+        .hero-button:hover {
+            color: var(--white);
+            background: transparent;
+        }
+
+        .scroll-text {
+            color: var(--gray);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.56rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Decorative Cyber Sigil */
+
+        .sigil {
+            position: absolute;
+            z-index: 1;
+            right: 8%;
+            top: 50%;
+            width: 370px;
+            height: 500px;
+            opacity: 0.55;
+            transform: translateY(-50%);
+        }
+
+        .sigil-line {
+            position: absolute;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(
+                transparent,
+                var(--white),
+                var(--white),
+                transparent
+            );
+        }
+
+        .sigil-circle {
+            position: absolute;
+            left: 50%;
+            border: 1px solid var(--white);
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        .circle-one {
+            top: 60px;
+            width: 260px;
+            height: 260px;
+        }
+
+        .circle-two {
+            top: 105px;
+            width: 170px;
+            height: 170px;
+        }
+
+        .sigil-diamond {
+            position: absolute;
+            top: 155px;
+            left: 50%;
+            width: 150px;
+            height: 150px;
+            border: 1px solid var(--white);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .sigil-wing {
+            position: absolute;
+            top: 240px;
+            width: 180px;
+            height: 1px;
+            background: var(--white);
+        }
+
+        .sigil-wing::before,
+        .sigil-wing::after {
+            position: absolute;
+            width: 110px;
+            height: 1px;
+            content: "";
+            background: var(--white);
+        }
+
+        .sigil-wing::before {
+            top: -27px;
+        }
+
+        .sigil-wing::after {
+            top: 27px;
+        }
+
+        .wing-left {
+            left: 0;
+            transform: rotate(10deg);
+        }
+
+        .wing-right {
+            right: 0;
+            transform: rotate(-10deg);
+        }
+
+        .sigil-point {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            border-right: 1px solid var(--accent);
+            border-bottom: 1px solid var(--accent);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        /* ==============================
+           MOVING TEXT
+        ============================== */
+
+        .ticker {
+            overflow: hidden;
+            padding: 14px 0;
+            color: var(--black);
+            background: var(--accent);
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            animation: ticker 22s linear infinite;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ==============================
+           ARTICLES
+        ============================== */
+
+        .articles-section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 40px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .section-heading h2 {
+            margin-top: 10px;
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 400;
+            letter-spacing: -0.06em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .view-all {
+            padding-bottom: 5px;
+            color: var(--gray);
+            border-bottom: 1px solid var(--gray);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .view-all:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .featured-post {
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            border: 1px solid var(--line);
+            background: var(--dark);
+        }
+
+      .featured-visual {
+                  position: relative;
+                  min-height: 440px;
+                  overflow: hidden;
+                  display: grid;
+                  place-items: center;
+                  background:
+                      radial-gradient(
+                          circle at center,
+                          transparent 0 70px,
+                          #b5b5b5 71px 72px,
+                          transparent 73px
+                      ),
+                      repeating-radial-gradient(
+                          circle at center,
+                          #f7f7f7 0 8px,
+                          #e8e8e8 9px 10px
+        );
+                }
+
+        .record {
+            position: relative;
+            width: 240px;
+            aspect-ratio: 1;
+            border: 1px solid #444;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, var(--accent) 0 8%, #050505 9% 17%, transparent 18%),
+                repeating-radial-gradient(circle, #161616 0 4px, #262626 5px 6px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .featured-number {
+            position: absolute;
+            top: 20px;
+            left: 23px;
+            color: var(--gray);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.6rem;
+        }
+
+        .featured-content {
+            padding: clamp(30px, 6vw, 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--gray);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .featured-content h3 {
+            margin: 24px 0;
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(1.7rem, 4vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.06em;
+        }
+
+        .featured-content p {
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        .read-more {
+            width: max-content;
+            margin-top: 30px;
+            color: var(--accent);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+        }
+
+        .read-more:hover {
+            color: var(--white);
+        }
+
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .post-card {
+            position: relative;
+            min-height: 410px;
+            padding: 27px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--line);
+            background: var(--dark);
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+       .post-card:hover {
+    border-color: #111111;
+    transform: translateY(-5px);
+    box-shadow: 8px 8px 0 #111111;
+}
+
+        .card-symbol {
+            min-height: 160px;
+            display: grid;
+            place-items: center;
+            color: transparent;
+            font-family: "Unbounded", sans-serif;
+            font-size: 6rem;
+            -webkit-text-stroke: 1px #454545;
+            transition: 0.25s;
+        }
+
+       .post-card:hover .card-symbol {
+    color: #111111;
+    -webkit-text-stroke-color: #111111;
+}
+        .post-card h3 {
+            margin: 15px 0;
+            font-family: "Unbounded", sans-serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.45;
+            letter-spacing: -0.03em;
+        }
+
+        /* ==============================
+           ABOUT
+        ============================== */
+
+        .about {
+            padding: 100px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 80px;
+        }
+
+        .about h2 {
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(2.3rem, 7vw, 5.5rem);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: -0.08em;
+            text-transform: uppercase;
+        }
+
+        .about h2 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--white);
+        }
+
+        .about-text {
+            max-width: 650px;
+            color: var(--light-gray);
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        .about-text p + p {
+            margin-top: 20px;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            padding: 60px 0 30px;
+            color: var(--gray);
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-top {
+            padding-bottom: 60px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-title {
+            color: var(--white);
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(2.5rem, 9vw, 7rem);
+            font-weight: 500;
+            letter-spacing: -0.08em;
+            line-height: 0.85;
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .social-links a {
+            padding: 8px 13px;
+            border: 1px solid var(--line);
+            font-family: "Unbounded", sans-serif;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+        }
+
+        .social-links a:hover {
+            color: var(--black);
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid var(--line);
+            font-size: 0.8rem;
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 850px) {
+            .menu {
+                gap: 14px;
+            }
+
+            .menu li:nth-child(2) {
+                display: none;
+            }
+
+            .hero {
+                min-height: 620px;
+            }
+
+            .sigil {
+                right: -100px;
+                opacity: 0.22;
+            }
+
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-visual {
+                min-height: 330px;
+            }
+
+            .post-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .navbar {
+                min-height: 68px;
+            }
+
+            .menu li:not(:last-child) {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(3.3rem, 18vw, 5.5rem);
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .hero-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .articles-section,
+            .about {
+                padding: 70px 0;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .featured-content {
+                padding: 30px 24px;
+            }
+
+            .featured-visual {
+                min-height: 280px;
+            }
+
+            .record {
+                width: 185px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .ticker-content,
+            .record {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar container">
+            <a class="logo" href="#home" aria-label="NoiseJai หน้าแรก">
+                <span class="logo-mark" aria-hidden="true">
+                    <span>†</span>
+                </span>
+                NoiseJai
+            </a>
+
+            <ul class="menu">
+                <li><a href="#latest">Latest</a></li>
+                <li><a href="#latest">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <main id="home">
+        <section class="hero">
+            <div class="hero-content container">
+                <p class="eyebrow">Independent music media · Bangkok</p>
+
+                <h1>
+                    Noise<br>
+                    <span>Jai</span>
+                </h1>
+
+                <p class="hero-description">
+                    สำรวจเสียงที่ซ่อนอยู่ระหว่างความเงียบ —
+                    บทความ ศิลปิน อัลบั้ม เสียงทดลอง
+                    และวัฒนธรรมดนตรีที่ไม่จำเป็นต้องอยู่ในกระแส
+                </p>
+
+                <div class="hero-bottom">
+                    <a class="hero-button" href="#latest">
+                        Explore stories
+                    </a>
+
+                    <span class="scroll-text">
+                        Scroll to enter ↓
+                    </span>
+                </div>
+            </div>
+
+            <div class="sigil" aria-hidden="true">
+                <div class="sigil-line"></div>
+                <div class="sigil-circle circle-one"></div>
+                <div class="sigil-circle circle-two"></div>
+                <div class="sigil-diamond"></div>
+                <div class="sigil-wing wing-left"></div>
+                <div class="sigil-wing wing-right"></div>
+                <div class="sigil-point"></div>
+            </div>
+        </section>
+
+        <!-- Moving text -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-content">
+                NOISEJAI ✦ MUSIC BEYOND THE ALGORITHM ✦ INTERVIEWS ✦
+                REVIEWS ✦ EXPERIMENTAL SOUND ✦ UNDERGROUND CULTURE ✦
+                NOISEJAI ✦ MUSIC BEYOND THE ALGORITHM ✦ INTERVIEWS ✦
+                REVIEWS ✦ EXPERIMENTAL SOUND ✦ UNDERGROUND CULTURE ✦
+            </div>
+        </div>
+
+        <!-- Latest Articles -->
+        <section class="articles-section container" id="latest">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Transmission 001</p>
+                    <h2>Latest stories</h2>
+                </div>
+
+                <a class="view-all" href="#all-posts">
+                    View all posts →
+                </a>
+            </div>
+
+            <!-- Featured article -->
+            <article class="featured-post">
+                <div class="featured-visual">
+                    <span class="featured-number">NJ / 001</span>
+                    <div class="record" aria-hidden="true"></div>
+                </div>
+
+                <div class="featured-content">
+                    <div class="post-meta">
+                        <span>Feature</span>
+                        <span>•</span>
+                        <time datetime="2025-01-01">01.01.2025</time>
+                    </div>
+
+                    <h3>
+                        เมื่อเสียงรบกวนกลายเป็นพื้นที่ปลอดภัย
+                    </h3>
+
+                    <p>
+                        สำรวจความสัมพันธ์ระหว่าง Noise, Ambient
+                        และความรู้สึกของมนุษย์ เมื่อเสียงที่ดูไร้ระเบียบ
+                        อาจช่วยให้เรากลับมาได้ยินเสียงข้างในตัวเองอีกครั้ง
+                    </p>
+
+                    <!-- เปลี่ยน # เป็นชื่อไฟล์บทความภายหลัง -->
+                    <a class="read-more" href="#">
+                        Read transmission ↗
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article cards -->
+            <div class="post-grid" id="all-posts">
+
+                <article class="post-card">
+                    <div>
+                        <div class="post-meta">
+                            <span>Interview</span>
+                            <span>•</span>
+                            <span>8 min</span>
+                        </div>
+
+                        <div class="card-symbol" aria-hidden="true">01</div>
+                    </div>
+
+                    <div>
+                        <h3>
+                            สนทนากับศิลปินที่สร้างดนตรีจากเสียงรอบตัว
+                        </h3>
+
+                        <a class="read-more" href="#">
+                            Read more ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div>
+                        <div class="post-meta">
+                            <span>Review</span>
+                            <span>•</span>
+                            <span>Album</span>
+                        </div>
+
+                        <div class="card-symbol" aria-hidden="true">02</div>
+                    </div>
+
+                    <div>
+                        <h3>
+                            อัลบั้มสำหรับคืนที่เมืองไม่เคยหลับ
+                        </h3>
+
+                        <a class="read-more" href="#">
+                            Read more ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div>
+                        <div class="post-meta">
+                            <span>Playlist</span>
+                            <span>•</span>
+                            <span>60 min</span>
+                        </div>
+
+                        <div class="card-symbol" aria-hidden="true">03</div>
+                    </div>
+
+                    <div>
+                        <h3>
+                            เสียงจากใต้ดิน: Monthly Selection 001
+                        </h3>
+
+                        <a class="read-more" href="#">
+                            Listen / Read ↗
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="about-grid container">
+                <div>
+                    <p class="eyebrow">About the signal</p>
+
+                    <h2>
+                        Feel<br>
+                        the<br>
+                        <span>noise</span>
+                    </h2>
+                </div>
+
+                <div class="about-text">
+                    <p>
+                        <strong>NoiseJai</strong> คือสื่อดนตรีอิสระ
+                        ที่สนใจเสียงนอกกระแส ศิลปินหน้าใหม่
+                        ดนตรีทดลอง และเรื่องราวของผู้คนที่ใช้เสียง
+                        เป็นเครื่องมือในการสื่อสารความรู้สึก
+                    </p>
+
+                    <p>
+                        เราไม่ได้มองดนตรีเป็นเพียงสิ่งที่ได้ยิน
+                        แต่เป็นพื้นที่ของความทรงจำ ตัวตน วัฒนธรรม
+                        และความเป็นไปได้ใหม่ ๆ
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-title">
+                    Noise<br>Jai
+                </div>
+
+                <div class="social-links">
+                    <!-- ใส่ลิงก์เพจจริงแทน # -->
+                    <a href="#" target="_blank" rel="noopener">Facebook</a>
+                    <a href="#" target="_blank" rel="noopener">Instagram</a>
+                    <a href="#" target="_blank" rel="noopener">YouTube</a>
+                    <a href="#" target="_blank" rel="noopener">Spotify</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Independent music media from Thailand.</span>
+                <span>
+                    © <span id="year"></span> NoiseJai
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
