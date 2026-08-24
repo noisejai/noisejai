@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -770,6 +773,50 @@
                 animation: none;
             }
         }
+    /* รูปปกบทความที่ดึงจาก Jekyll */
+            .featured-visual {
+                color: inherit;
+                text-decoration: none;
+            }
+            
+            .featured-cover {
+                width: 100%;
+                height: 100%;
+                min-height: 440px;
+                object-fit: cover;
+            }
+            
+            .post-cover {
+                width: calc(100% + 54px);
+                height: 210px;
+                margin: -27px -27px 25px;
+                object-fit: cover;
+                border-bottom: 1px solid var(--line);
+                filter: grayscale(100%);
+                transition: filter 0.3s ease;
+            }
+            
+            .post-card:hover .post-cover {
+                filter: grayscale(0%);
+            }
+            
+            .post-description {
+                margin-bottom: 20px;
+                color: var(--gray);
+                font-size: 0.95rem;
+            }
+            
+            .no-posts {
+                padding: 80px 30px;
+                border: 1px solid var(--line);
+                text-align: center;
+            }
+            
+            @media (max-width: 850px) {
+                .featured-cover {
+                    min-height: 330px;
+                }
+            }
     </style>
 </head>
 
@@ -830,121 +877,134 @@
         </div>
 
         <!-- Latest Articles -->
-        <section class="articles-section container" id="latest">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Transmission 001</p>
-                    <h2>Latest stories</h2>
-                </div>
+     <section class="articles-section container" id="latest">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">NoiseJai Archive</p>
+            <h2>Latest stories</h2>
+        </div>
 
-                <a class="view-all" href="#all-posts">
-                    View all posts →
+        <a class="view-all" href="#all-posts">
+            View all posts →
+        </a>
+    </div>
+
+    <!-- บทความล่าสุดจะแสดงเป็นบทความเด่น -->
+    {% assign featured = site.posts.first %}
+
+    {% if featured %}
+    <article class="featured-post">
+
+        <a
+            class="featured-visual"
+            href="{{ featured.url | relative_url }}"
+            aria-label="อ่านบทความ {{ featured.title }}"
+        >
+            <span class="featured-number">LATEST</span>
+
+            {% if featured.image %}
+            <img
+                class="featured-cover"
+                src="{{ featured.image | relative_url }}"
+                alt="{{ featured.title }}"
+            >
+            {% else %}
+            <div class="record" aria-hidden="true"></div>
+            {% endif %}
+        </a>
+
+        <div class="featured-content">
+            <div class="post-meta">
+                <span>{{ featured.category | default: "Article" }}</span>
+                <span>•</span>
+                <time datetime="{{ featured.date | date: '%Y-%m-%d' }}">
+                    {{ featured.date | date: "%d.%m.%Y" }}
+                </time>
+            </div>
+
+            <h3>
+                <a href="{{ featured.url | relative_url }}">
+                    {{ featured.title }}
+                </a>
+            </h3>
+
+            <p>
+                {% if featured.description %}
+                    {{ featured.description }}
+                {% else %}
+                    {{ featured.content | strip_html | truncate: 180 }}
+                {% endif %}
+            </p>
+
+            <a
+                class="read-more"
+                href="{{ featured.url | relative_url }}"
+            >
+                Read transmission ↗
+            </a>
+        </div>
+    </article>
+
+    <!-- บทความที่เหลือ -->
+    <div class="post-grid" id="all-posts">
+        {% for post in site.posts offset:1 %}
+        <article class="post-card">
+            <div>
+                {% if post.image %}
+                <a href="{{ post.url | relative_url }}">
+                    <img
+                        class="post-cover"
+                        src="{{ post.image | relative_url }}"
+                        alt="{{ post.title }}"
+                        loading="lazy"
+                    >
+                </a>
+                {% else %}
+                <div class="card-symbol" aria-hidden="true">
+                    {{ forloop.index | prepend: "0" }}
+                </div>
+                {% endif %}
+
+                <div class="post-meta">
+                    <span>{{ post.category | default: "Article" }}</span>
+                    <span>•</span>
+                    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">
+                        {{ post.date | date: "%d.%m.%Y" }}
+                    </time>
+                </div>
+            </div>
+
+            <div>
+                <h3>
+                    <a href="{{ post.url | relative_url }}">
+                        {{ post.title }}
+                    </a>
+                </h3>
+
+                {% if post.description %}
+                <p class="post-description">
+                    {{ post.description }}
+                </p>
+                {% endif %}
+
+                <a
+                    class="read-more"
+                    href="{{ post.url | relative_url }}"
+                >
+                    Read more ↗
                 </a>
             </div>
+        </article>
+        {% endfor %}
+    </div>
 
-            <!-- Featured article -->
-            <article class="featured-post">
-                <div class="featured-visual">
-                    <span class="featured-number">NJ / 001</span>
-                    <div class="record" aria-hidden="true"></div>
-                </div>
-
-                <div class="featured-content">
-                    <div class="post-meta">
-                        <span>Feature</span>
-                        <span>•</span>
-                        <time datetime="2025-01-01">01.01.2025</time>
-                    </div>
-
-                    <h3>
-                        เมื่อเสียงรบกวนกลายเป็นพื้นที่ปลอดภัย
-                    </h3>
-
-                    <p>
-                        สำรวจความสัมพันธ์ระหว่าง Noise, Ambient
-                        และความรู้สึกของมนุษย์ เมื่อเสียงที่ดูไร้ระเบียบ
-                        อาจช่วยให้เรากลับมาได้ยินเสียงข้างในตัวเองอีกครั้ง
-                    </p>
-
-                    <!-- เปลี่ยน # เป็นชื่อไฟล์บทความภายหลัง -->
-                    <a class="read-more" href="#">
-                        Read transmission ↗
-                    </a>
-                </div>
-            </article>
-
-            <!-- Article cards -->
-            <div class="post-grid" id="all-posts">
-
-                <article class="post-card">
-                    <div>
-                        <div class="post-meta">
-                            <span>Interview</span>
-                            <span>•</span>
-                            <span>8 min</span>
-                        </div>
-
-                        <div class="card-symbol" aria-hidden="true">01</div>
-                    </div>
-
-                    <div>
-                        <h3>
-                            สนทนากับศิลปินที่สร้างดนตรีจากเสียงรอบตัว
-                        </h3>
-
-                        <a class="read-more" href="#">
-                            Read more ↗
-                        </a>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div>
-                        <div class="post-meta">
-                            <span>Review</span>
-                            <span>•</span>
-                            <span>Album</span>
-                        </div>
-
-                        <div class="card-symbol" aria-hidden="true">02</div>
-                    </div>
-
-                    <div>
-                        <h3>
-                            อัลบั้มสำหรับคืนที่เมืองไม่เคยหลับ
-                        </h3>
-
-                        <a class="read-more" href="#">
-                            Read more ↗
-                        </a>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div>
-                        <div class="post-meta">
-                            <span>Playlist</span>
-                            <span>•</span>
-                            <span>60 min</span>
-                        </div>
-
-                        <div class="card-symbol" aria-hidden="true">03</div>
-                    </div>
-
-                    <div>
-                        <h3>
-                            เสียงจากใต้ดิน: Monthly Selection 001
-                        </h3>
-
-                        <a class="read-more" href="#">
-                            Listen / Read ↗
-                        </a>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
+    {% else %}
+    <div class="no-posts">
+        <p>ยังไม่มีบทความ</p>
+        <p>New transmission coming soon.</p>
+    </div>
+    {% endif %}
+</section>  
         <!-- About -->
         <section class="about" id="about">
             <div class="about-grid container">
@@ -986,10 +1046,10 @@
 
                 <div class="social-links">
                     <!-- ใส่ลิงก์เพจจริงแทน # -->
-                    <!a href="#" target="_blank" rel="noopener">Facebook</a>
+                    <!--a href="#" target="_blank" rel="noopener">Facebook</a-->
                     <a href="https://www.instagram.com/noise.jai/?hl=en" target="_blank" rel="noopener">Instagram</a>
-                    <!a href="#" target="_blank" rel="noopener">YouTube</a>
-                    <!a href="#" target="_blank" rel="noopener">Spotify</a>
+                    <!--a href="#" target="_blank" rel="noopener">YouTube</a-->
+                    <!--a href="#" target="_blank" rel="noopener">Spotify</a-->
                 </div>
             </div>
 
